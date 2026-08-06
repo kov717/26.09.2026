@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Дмитрий &amp; Полина · Приглашение на свадьбу</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9D%A6%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500;1,600&family=Cormorant+SC:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- скрытый SVG-орнамент (переиспользуется через <use>) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="flourish" viewBox="0 0 220 26">
+    <g fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round">
+      <path d="M110 13 C 92 13 84 5 66 8 C 50 11 40 5 24 11 C 16 14 9 12 3 13"/>
+      <path d="M110 13 C 128 13 136 5 154 8 C 170 11 180 5 196 11 C 204 14 211 12 217 13"/>
+      <path d="M66 8 C 70 14 64 18 58 16" />
+      <path d="M154 8 C 150 14 156 18 162 16" />
+    </g>
+    <path d="M110 6 L114 13 L110 20 L106 13 Z" fill="currentColor" stroke="none"/>
+    <circle cx="110" cy="13" r="1.6" fill="var(--cream,#f7f2ea)"/>
+  </symbol>
+</svg>
+
+<!-- падающие лепестки (логика в script.js) -->
+<div id="petals-container"></div>
+
+<!-- боковая точечная навигация (чистый CSS/якоря, без JS) -->
+<nav class="side-nav" aria-label="Навигация">
+  <a href="#hero"     data-label="Начало"><span></span></a>
+  <a href="#message"  data-label="Обращение"><span></span></a>
+  <a href="#date"     data-label="Дата и время"><span></span></a>
+  <a href="#dresscode"data-label="Дресс-код"><span></span></a>
+  <a href="#venue"    data-label="Место"><span></span></a>
+  <a href="#location" data-label="Адрес"><span></span></a>
+  <a href="#rsvp"     data-label="Ответ"><span></span></a>
+</nav>
+
+<!-- ===================== КОНВЕРТ ===================== -->
+<div class="envelope-overlay" id="envelopeOverlay">
+  <div class="envelope" id="mainEnvelope">
+    <div class="envelope-box"></div>
+
+    <div class="letter-preview">
+      <h3>Приглашение</h3>
+      <div class="letter-title">на нашу свадьбу</div>
+      <div class="letter-line"></div>
+      <p class="letter-btn-text">Дмитрий &amp; Полина</p>
+    </div>
+
+    <div class="envelope-flap"></div>
+
+    <div class="wax-seal" onclick="openEnvelope()" role="button" tabindex="0" aria-label="Открыть конверт"></div>
+
+    <div class="envelope-hint">Нажмите на печать, чтобы открыть</div>
+  </div>
+</div>
+
+<!-- ===================== КОНТЕНТ ===================== -->
+<main>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container">
+      <div class="reveal panel panel-light hero-panel">
+        <span class="corner-pattern cp-tl"></span>
+        <span class="corner-pattern cp-tr"></span>
+        <span class="corner-pattern cp-bl"></span>
+        <span class="corner-pattern cp-br"></span>
+
+        <p class="eyebrow">Приглашение на свадьбу</p>
+        <div class="hero-frame">
+          <h1 class="hero-names">Дмитрий</h1>
+          <div class="ampersand">&amp;</div>
+          <h1 class="hero-names">Полина</h1>
+        </div>
+        <svg class="flourish gold-ink" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="accent-text">два сердца — одна история</p>
+        <div class="date-badge">
+          <span class="badge-line"></span>
+          <span class="badge-text">26 · сентября · 2026</span>
+          <span class="badge-line"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОБРАЩЕНИЕ (тёмная панель) -->
+  <section id="message">
+    <div class="container">
+      <div class="reveal panel panel-dark">
+        <span class="corner-pattern cp-tl gold"></span>
+        <span class="corner-pattern cp-tr gold"></span>
+        <span class="corner-pattern cp-bl gold"></span>
+        <span class="corner-pattern cp-br gold"></span>
+        <h2>Дорогие родные и близкие</h2>
+        <svg class="flourish gold-ink" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="main-text light">
+          Разделите с нами особенный день начала нашей семейной истории.
+          Мы будем счастливы видеть вас среди самых близких людей — тех,
+          чьё присутствие делает любой момент по‑настоящему тёплым.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДАТА / КАЛЕНДАРЬ / ТАЙМЕР -->
+  <section id="date">
+    <div class="container">
+      <div class="reveal panel panel-light">
+        <span class="corner-pattern cp-tl"></span>
+        <span class="corner-pattern cp-tr"></span>
+        <span class="corner-pattern cp-bl"></span>
+        <span class="corner-pattern cp-br"></span>
+
+        <p class="calendar-title">Сохраните дату</p>
+
+        <div class="calendar-card">
+          <div class="cal-month">Сентябрь <em>2026</em></div>
+          <div class="calendar-grid">
+            <div class="day-name">Пн</div><div class="day-name">Вт</div>
+            <div class="day-name">Ср</div><div class="day-name">Чт</div>
+            <div class="day-name">Пт</div><div class="day-name">Сб</div>
+            <div class="day-name">Вс</div>
+
+            <div>21</div><div>22</div><div>23</div><div>24</div>
+            <div>25</div><div class="active-wedding">26</div><div>27</div>
+          </div>
+        </div>
+
+        <div class="time-block">
+          <div class="start-time">17:00</div>
+          <div class="countdown-label">Время до торжества</div>
+          <div class="timer glass-timer" id="countdownTimer">
+            <div class="timer-item"><span id="days">00</span><p>дней</p></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-item"><span id="hours">00</span><p>часов</p></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-item"><span id="minutes">00</span><p>минут</p></div>
+            <div class="timer-sep">:</div>
+            <div class="timer-item"><span id="seconds">00</span><p>секунд</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ДРЕСС-КОД -->
+  <section id="dresscode">
+    <div class="container">
+      <div class="reveal panel panel-light">
+        <span class="corner-pattern cp-tl"></span>
+        <span class="corner-pattern cp-tr"></span>
+        <span class="corner-pattern cp-bl"></span>
+        <span class="corner-pattern cp-br"></span>
+
+        <h2>Дресс‑код</h2>
+        <div class="divider-line"><span>♥</span></div>
+        <p class="main-text">
+          Мы не ограничиваем вас рамками дресс‑кода — главное для нас ваше
+          присутствие и улыбки. Но если захотите поддержать настроение дня,
+          добавьте в образ любой акцент из нашей палитры.
+        </p>
+
+        <div class="color-palette">
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#4a151b"></span><figcaption>Бордовый</figcaption></figure>
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#6b232b"></span><figcaption>Марсала</figcaption></figure>
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#9c2a3a"></span><figcaption>Теплый рубин</figcaption></figure>
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#b8191b"></span><figcaption>Классический красный</figcaption></figure>
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#ff0000e1"></span><figcaption>Красный</figcaption></figure>
+          <figure class="swatch-wrap"><span class="color-swatch" style="background:#ff4d4d"></span><figcaption>Алый</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕСТО ТОРЖЕСТВА (параллакс) -->
+  <section id="venue">
+    <div class="container">
+      <div class="reveal panel panel-light venue-panel">
+        <span class="corner-pattern cp-tl"></span>
+        <span class="corner-pattern cp-tr"></span>
+        <span class="corner-pattern cp-bl"></span>
+        <span class="corner-pattern cp-br"></span>
+
+        <p class="calendar-title">Место торжества</p>
+        <div class="parallax-wrap">
+          <div class="parallax-inner">
+            <img class="parallax-img" src="Снимок экрана 2026-07-21 213946.png" alt="Банкетный зал Хан Сарай" loading="lazy" />
+          </div>
+          <div class="parallax-caption">Банкетный зал «Хан Сарай»</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- АДРЕС (тёмная панель) -->
+  <section id="location">
+    <div class="container">
+      <div class="reveal panel panel-dark location-panel">
+        <span class="corner-pattern cp-tl gold"></span>
+        <span class="corner-pattern cp-tr gold"></span>
+        <span class="corner-pattern cp-bl gold"></span>
+        <span class="corner-pattern cp-br gold"></span>
+
+        <h2>Ждём вас по адресу</h2>
+        <svg class="flourish gold-ink" aria-hidden="true"><use href="#flourish"/></svg>
+        <p class="address-text">
+          ул. Толе Би 128,<br />
+          Банкетный зал «Хан Сарай»
+        </p>
+        <a class="geo-btn" href="https://2gis.kz/search/%D1%83%D0%BB.%20%D0%A2%D0%BE%D0%BB%D0%B5%20%D0%91%D0%B8%20128" target="_blank" rel="noopener">
+          <span class="geo-pin">📍</span> Открыть геопозицию
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section id="rsvp">
+    <div class="container">
+      <div class="reveal panel panel-light rsvp-panel">
+        <span class="corner-pattern cp-tl"></span>
+        <span class="corner-pattern cp-tr"></span>
+        <span class="corner-pattern cp-bl"></span>
+        <span class="corner-pattern cp-br"></span>
+
+        <h2>Подтвердить присутствие</h2>
+        <svg class="flourish gold-ink" aria-hidden="true"><use href="#flourish"/></svg>
+
+        <form id="rsvpForm" class="corner-frame">
+          <div class="form-group">
+            <label>Ваше решение</label>
+            <div class="presence-options">
+              <label class="radio-card"><input type="radio" name="attendance" value="Приду" checked /><span>Приду</span></label>
+              <label class="radio-card"><input type="radio" name="attendance" value="Не приду" /><span>Не приду</span></label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Имя *</label>
+            <input type="text" id="name" name="name" required placeholder="Как к вам обращаться" />
+          </div>
+
+          <div class="form-group">
+            <label for="guestsCount">Сколько человек *</label>
+            <input type="number" id="guestsCount" name="guestsCount" min="1" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label for="wishes">Ваши пожелания</label>
+            <textarea id="wishes" name="wishes" rows="3" placeholder="Несколько тёплых слов…"></textarea>
+          </div>
+
+          <button type="submit" class="submit-btn"><span>Отправить ответ</span></button>
+        </form>
+
+        <div class="thank-you-block">
+          <svg class="flourish gold-ink" aria-hidden="true"><use href="#flourish"/></svg>
+          <h3>Спасибо!</h3>
+          <p class="accent-text">Ждём вас / До встречи!</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="mono-footer">
+  <div class="mono-circle">Д<span>&amp;</span>П</div>
+  <p class="mono-line">Дмитрий &amp; Полина</p>
+  <p class="mono-year">26 · 09 · 2026</p>
+</footer>
+
+<script src="script.js"></script>
+<audio id="bgMusic" autoplay loop>
+    <source src="zzz.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+window.addEventListener("load", () => {
+    const music = document.getElementById("bgMusic");
+
+    music.play().catch(() => {
+        // Если браузер заблокировал автовоспроизведение,
+        // музыка начнется после первого клика пользователя.
+        document.addEventListener("click", () => {
+            music.play();
+        }, { once: true });
+    });
+});
+</script>
+</body>
+</html>
